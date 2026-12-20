@@ -1,0 +1,147 @@
+export defuncation Homepage(){
+return (
+   <div>
+    <h1>My Trading platform</h1>  
+       </div> 
+); 
+}
+export default function Homepage() {
+ return (
+   <div style={{disply 'flax', minHeigt: '100vh' }}>
+     <aside style={{widt: '250px',padding: '20px',booroderRight: '1px soldi #ccc' }}>
+       <h2>Dashboard</li>
+        <ul style={{ listsyle: 'noone ', padding: 0}}>
+          <li>Markets</li>
+          <li>portfolio</li>
+         </ul>
+         <aside>
+         <main style={{ flex: 1, padding: '20px' }}     
+          <h1>My Trading platform</h1>
+          <p>select a market to view datails.</p>
+        </main>
+      </div> 
+    );
+   }
+
+   export interface Stock {
+    id: string;
+    symbol: string;
+    name: string;
+    price: number;
+    change: number;
+  }
+  
+  export const mockStocks: Stock[] = [
+    { id: '1', symbol: 'AAPL', name: 'Apple Inc.', price: 150.25, change: 1.2 },
+    { id: '2', symbol: 'TSLA', name: 'Tesla Inc.', price: 240.50, change: -1.5 },
+    { id: '3', symbol: 'BTC', name: 'Bitcoin', price: 42000, change: 3.4 },
+  ];
+  import { mockStocks } from './mockData';
+
+export default function HomePage() {
+  return (
+    <div style={{ display: 'flex', minHeight: '100vh' }}>
+      <aside style={{ width: '250px', padding: '20px', borderRight: '1px solid #ccc' }}>
+        <h2>Dashboard</h2>
+        <ul style={{ listStyle: 'none', padding: 0 }}>
+          <li>Overview</li>
+          <li>Markets</li>
+          <li>Portfolio</li>
+        </ul>
+      </aside>
+      <main style={{ flex: 1, padding: '20px' }}>
+        <h1>My Trading Platform</h1>
+        <p>Select a market to view details.</p>
+
+        <div style={{ marginTop: '30px' }}>
+          <h3>Live Markets</h3>
+          <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+            <thead>
+              <tr style={{ borderBottom: '1px solid #ccc', textAlign: 'left' }}>
+                <th>Symbol</th>
+                <th>Name</th>
+                <th>Price</th>
+                <th>Change</th>
+              </tr>
+            </thead>
+            <tbody>
+              {mockStocks.map((stock) => (
+                <tr key={stock.id} style={{ borderBottom: '1px solid #eee' }}>
+                  <td>{stock.symbol}</td>
+                  <td>{stock.name}</td>
+                  <td>${stock.price.toFixed(2)}</td>
+                  <td style={{ color: stock.change >= 0 ? 'green' : 'red' }}>
+                    {stock.change >= 0 ? '+' : ''}{stock.change}%
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </main>
+    </div>
+  );
+}
+'use client';
+import { useState } from 'react';
+import { mockStocks, Stock } from './mockData';
+
+export default function HomePage() {
+  const [selectedStock, setSelectedStock] = useState<Stock>(mockStocks[0]);
+
+  return (
+    <div style={{ display: 'flex', minHeight: '100vh' }}>
+      <aside style={{ width: '250px', padding: '20px', borderRight: '1px solid #ccc' }}>
+        <h2>Dashboard</h2>
+        <ul style={{ listStyle: 'none', padding: 0 }}>
+          <li style={{ marginBottom: '10px', cursor: 'pointer' }}>Overview</li>
+          <li style={{ marginBottom: '10px', cursor: 'pointer' }}>Markets</li>
+          <li style={{ cursor: 'pointer' }}>Portfolio</li>
+        </ul>
+      </aside>
+      <main style={{ flex: 1, padding: '20px' }}>
+        <h1>My Trading Platform</h1>
+
+        {/* Chart Section */}
+        <div style={{ background: '#f5f5f5', padding: '20px', borderRadius: '8px', marginBottom: '30px' }}>
+          <h3>{selectedStock.name} ({selectedStock.symbol}) Price Chart</h3>
+          <p style={{ fontSize: '24px', fontWeight: 'bold' }}>${selectedStock.price.toFixed(2)}</p>
+          <div style={{ height: '200px', display: 'flex', alignItems: 'center', justifyContent: 'center', border: '1px dashed #aaa' }}>
+            [Live Chart for {selectedStock.symbol} will go here]
+          </div>
+        </div>
+
+        {/* Market List */}
+        <div>
+          <h3>Live Markets</h3>
+          <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+            <thead>
+              <tr style={{ borderBottom: '1px solid #ccc', textAlign: 'left' }}>
+                <th>Symbol</th>
+                <th>Name</th>
+                <th>Price</th>
+                <th>Change</th>
+              </tr>
+            </thead>
+            <tbody>
+              {mockStocks.map((stock) => (
+                <tr 
+                  key={stock.id} 
+                  onClick={() => setSelectedStock(stock)}
+                  style={{ borderBottom: '1px solid #eee', cursor: 'pointer' }}
+                >
+                  <td>{stock.symbol}</td>
+                  <td>{stock.name}</td>
+                  <td>${stock.price.toFixed(2)}</td>
+                  <td style={{ color: stock.change >= 0 ? 'green' : 'red' }}>
+                    {stock.change >= 0 ? '+' : ''}{stock.change}%
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </main>
+    </div>
+  );
+}
